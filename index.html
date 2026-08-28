@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amr Ehab — Graphic Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E0E11;
+    --card:rgba(255,255,255,0.045);
+    --card-line: rgba(255,255,255,0.09);
+    --paper:#F4F3EF;
+    --paper-dim:#9C9B9A;
+    --lime:#AEE23A;
+    --orange:#F3873C;
+    --slate:#4A5578;
+    --radius: 20px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse 60% 50% at 8% 4%, rgba(74,85,120,0.55), transparent 60%),
+      radial-gradient(ellipse 65% 55% at 95% 92%, rgba(201,116,56,0.5), transparent 60%),
+      var(--ink);
+    background-attachment:fixed;
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--lime); color:#111; }
+  h1,h2,h3,h4,.display{ font-family:'Oswald', sans-serif; font-weight:700; letter-spacing:0.005em; line-height:1.05; text-transform:uppercase; }
+  .mono{ font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.12em; font-size:11px; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media(max-width:640px){ .wrap{ padding:0 20px; } }
+  :focus-visible{ outline:2px solid var(--lime); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } }
+
+  /* ---------- NAV ---------- */
+  header{ position:sticky; top:0; z-index:50; background:rgba(14,14,17,0.72); backdrop-filter:blur(12px); border-bottom:1px solid var(--card-line); }
+  .nav{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brandmark{ font-family:'Oswald'; font-weight:700; font-size:16px; text-transform:uppercase; letter-spacing:0.02em;}
+  nav ul{ list-style:none; display:flex; gap:34px; }
+  nav ul a{ font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-dim); transition:color .2s;}
+  nav ul a:hover{ color:var(--paper); }
+  .nav-links{ display:none; }
+  @media(min-width:760px){ .nav-links{ display:flex; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:110px 0 90px; border-bottom:1px solid var(--card-line); text-align:center; }
+  .eyebrow{ display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:22px; color:var(--paper-dim); }
+  .eyebrow .rule{ width:34px; height:1px; background:var(--paper-dim); }
+  .hero h1{ font-size:clamp(38px, 7vw, 84px); max-width:900px; margin:0 auto; }
+  .hero h1 .accent{ color:var(--lime); }
+  .hero p.lede{ margin:26px auto 0; max-width:560px; font-size:16px; line-height:1.65; color:#c9c8c3; }
+  .hero-actions{ display:flex; gap:14px; margin-top:38px; flex-wrap:wrap; justify-content:center; }
+  .btn{ font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:15px 26px; border-radius:12px; display:inline-flex; align-items:center; gap:10px; transition:transform .2s ease, background .2s ease, color .2s ease, border-color .2s; }
+  .btn-primary{ background:var(--lime); color:#10130a; }
+  .btn-primary:hover{ background:var(--orange); color:#1a0f05; transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--card-line); }
+  .btn-ghost:hover{ border-color:var(--paper); transform:translateY(-2px); }
+
+  /* ---------- SECTION generic ---------- */
+  section{ padding:100px 0; border-bottom:1px solid var(--card-line); }
+  .sec-head{ text-align:center; margin-bottom:56px; }
+  .sec-head h2{ font-size:clamp(28px,4.2vw,48px); }
+
+  /* ---------- ABOUT ---------- */
+  .about-inner{ max-width:760px; margin:0 auto; text-align:center; }
+  .about-inner p{ font-size:17px; line-height:1.75; color:#d6d4cc; margin-bottom:20px; }
+  .about-inner p strong{ color:var(--paper); font-weight:600; }
+  .about-facts{ margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; border-top:1px solid var(--card-line); padding-top:30px; }
+  @media(max-width:700px){ .about-facts{ grid-template-columns:1fr 1fr; } }
+  .about-facts .lbl{ color:var(--paper-dim); margin-bottom:6px; }
+  .about-facts .val{ font-family:'Oswald'; font-weight:600; font-size:15px; text-transform:none; letter-spacing:0; }
+
+  /* ---------- NUMBERED CARD GRID (Work / Skills / Experience) ---------- */
+  .num-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media(max-width:760px){ .num-grid{ grid-template-columns:1fr; } }
+  .num-card{ position:relative; background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius); padding:34px 30px; backdrop-filter:blur(6px); }
+  .num-card .num{ position:absolute; top:18px; right:24px; font-family:'Oswald'; font-weight:700; font-size:46px; color:rgba(255,255,255,0.14); }
+  .num-card h3, .num-card h4{ font-size:22px; text-transform:uppercase; letter-spacing:0; margin-bottom:8px; max-width:75%; }
+  .num-card .meta{ color:var(--paper-dim); margin-bottom:16px; display:flex; gap:14px; flex-wrap:wrap;}
+  .num-card p{ font-size:14.5px; line-height:1.65; color:#cbc9c2; max-width:85%; }
+  .num-card ul{ list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:6px; }
+  .num-card li{ font-size:14.5px; line-height:1.6; color:#cbc9c2; padding-left:18px; position:relative; }
+  .num-card li::before{ content:"—"; position:absolute; left:0; color:var(--paper-dim); }
+  .viewlink{ font-family:'IBM Plex Mono'; font-size:12px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; display:inline-flex; align-items:center; gap:8px; margin-top:18px; }
+
+  /* ---------- BRANDS ---------- */
+  .brand-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(148px,1fr)); gap:14px; }
+  .brand-chip{ border:1px solid var(--card-line); border-radius:16px; padding:18px 16px; height:104px; display:flex; align-items:center; justify-content:center; background:#000000; transition:transform .2s, box-shadow .2s; }
+  .brand-chip:hover{ transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+  .brand-chip img{ max-width:100%; max-height:56px; object-fit:contain; }
+
+  /* ---------- SKILLS intro ---------- */
+  .skills-intro{ max-width:640px; margin:0 auto 48px; text-align:center; font-size:16px; line-height:1.65; color:#c9c8c3; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-sec{ border-bottom:none; padding-bottom:70px; text-align:center; }
+  .contact-sec h3{ font-size:clamp(30px,5.5vw,56px); max-width:760px; margin:0 auto; }
+  .contact-sec .btn-primary{ margin-top:36px; }
+  .contact-links{ margin-top:46px; display:flex; gap:28px; flex-wrap:wrap; justify-content:center; }
+  .contact-links a{ font-family:'IBM Plex Mono'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--paper-dim); transition:color .2s; }
+  .contact-links a:hover{ color:var(--lime); }
+
+  footer{ padding:30px 0 50px; display:flex; justify-content:space-between; color:var(--paper-dim); flex-wrap:wrap; gap:10px; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brandmark">AMR EHAB.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow mono"><span class="rule"></span> Graphic Designer &amp; Brand Identity Designer <span class="rule"></span></div>
+    <h1>Building brands <span class="accent">through</span> design.</h1>
+    <p class="lede">Crafting brand identities and visual content for clients across Egypt and the Gulf. Specializing in Adobe Photoshop, Illustrator, InDesign, and modern social-first design workflows.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="rule"></span> About Me <span class="rule"></span></div>
+      <h2>The identity builder.</h2>
+    </div>
+    <div class="about-inner reveal">
+      <p>Creative and detail-driven Graphic Designer with a passion for crafting designs that are both visually striking and meaningful. Skilled in building strong brand identities, developing cohesive visual systems, and producing engaging social media content.</p>
+      <p>Collaborative and adaptable, with strong communication skills and a commitment to delivering design solutions aligned with business objectives.</p>
+      <div class="about-facts mono">
+        <div><div class="lbl">Based In</div><div class="val">Al-Warraq, Giza, Egypt</div></div>
+        <div><div class="lbl">Experience</div><div class="val">Nearly 2 Years</div></div>
+        <div><div class="lbl">Role</div><div class="val">Graphic Designer</div></div>
+        <div><div class="lbl">Agency</div><div class="val">Nine11 Media</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="rule"></span> Selected Work <span class="rule"></span></div>
+      <h2>Projects by category.</h2>
+    </div>
+    <div class="num-grid">
+      <div class="num-card reveal">
+        <div class="num">01</div>
+        <h3>Brand Identity &amp; Logo</h3>
+        <p>Designing cohesive visual identities, logo systems and brand elements for startups and small businesses.</p>
+        <a href="https://www.behance.net/amrehab27" target="_blank" class="viewlink" style="color:var(--orange);">View Project →</a>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">02</div>
+        <h3>Social Media Design</h3>
+        <p>Platform-ready posts, campaigns and marketing visuals aligned with brand guidelines.</p>
+        <a href="https://www.behance.net/amrehab27" target="_blank" class="viewlink" style="color:var(--lime);">View Project →</a>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">03</div>
+        <h3>Print Design</h3>
+        <p>Brochures, flyers, business cards and other print collateral for clients and clinics.</p>
+        <a href="https://www.behance.net/amrehab27" target="_blank" class="viewlink" style="color:var(--lime);">View Project →</a>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">04</div>
+        <h3>Gulf Market Campaigns</h3>
+        <p>Marketing visuals and creative concepts for digital campaigns across the Gulf region.</p>
+        <a href="https://www.behance.net/amrehab27" target="_blank" class="viewlink" style="color:var(--orange);">View Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="rule"></span> Trusted By <span class="rule"></span></div>
+      <h2>Brands I've worked with.</h2>
+    </div>
+    <div class="brand-grid reveal">
+      <div class="brand-chip"><img src="الاشرم.webp" alt="Al-Ashram Textile Group"></div>
+      <div class="brand-chip"><img src="Driving academy.webp" alt="El Banna Driving Academy"></div>
+      <div class="brand-chip"><img src="ONE BROKER.webp" alt="One Broker Real Estate"></div>
+      <div class="brand-chip"><img src="OPAL.webp" alt="Opal Café & Restaurant"></div>
+      <div class="brand-chip"><img src="Nine 11.webp" alt="Nine11 Media"></div>
+      <div class="brand-chip"><img src="Brandy Agency.webp" alt="Brandy Agency"></div>
+      <div class="brand-chip"><img src="Brixon.webp" alt="Brixon Properties"></div>
+      <div class="brand-chip"><img src="LEVELS.webp" alt="Levels Developments"></div>
+      <div class="brand-chip"><img src="NOVA.webp" alt="Nova Realty"></div>
+      <div class="brand-chip"><img src="NEW ERA.webp" alt="New Era Development"></div>
+      <div class="brand-chip"><img src="JADEER .webp" alt="Jadeer Group"></div>
+      <div class="brand-chip"><img src="Majal.webp" alt="Majal"></div>
+      <div class="brand-chip"><img src="TALALA.webp" alt="Talala"></div>
+      <div class="brand-chip"><img src="SARAI .webp" alt="Sarai"></div>
+      <div class="brand-chip"><img src="Ebtisamty.webp" alt="Ebtisamty"></div>
+      <div class="brand-chip"><img src="D SHERIF.webp" alt="Dr. Sherif Abdelbar Clinic"></div>
+      <div class="brand-chip"><img src="E-dintest.webp" alt="E-Dintest"></div>
+      <div class="brand-chip"><img src="Midical Zone.webp" alt="Medical Zone"></div>
+      <div class="brand-chip"><img src="Beauty Care.webp" alt="Beauty Care"></div>
+      <div class="brand-chip"><img src="Neama.webp" alt="Neama"></div>
+      <div class="brand-chip"><img src="El ezaby.webp" alt="El Ezaby"></div>
+      <div class="brand-chip"><img src="Veexia.webp" alt="Veexia"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="rule"></span> Capabilities <span class="rule"></span></div>
+      <h2>Skills &amp; workflow.</h2>
+    </div>
+    <p class="skills-intro reveal">I specialize in the complete branding pipeline — combining creative concept development with technical mastery of industry-standard design software.</p>
+    <div class="num-grid">
+      <div class="num-card reveal">
+        <div class="num">01</div>
+        <h4>Brand Identity Design</h4>
+        <p>Logo design, visual systems, and full brand guideline development for startups and businesses.</p>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">02</div>
+        <h4>Social Media Design</h4>
+        <p>Platform-optimized content and campaign visuals aligned with brand identity.</p>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">03</div>
+        <h4>Print Design</h4>
+        <p>Brochures, flyers, business cards and other physical collateral.</p>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">04</div>
+        <h4>Design Tools</h4>
+        <p>Adobe Photoshop, Illustrator, InDesign, and Canva across the full workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow mono"><span class="rule"></span> Career <span class="rule"></span></div>
+      <h2>Where I've worked.</h2>
+    </div>
+    <div class="num-grid">
+      <div class="num-card reveal">
+        <div class="num">01</div>
+        <h3>Freelance</h3>
+        <div class="meta mono"><span>Jan 2025 — Present</span></div>
+        <ul>
+          <li>Designed logos and full visual identities for startups and small businesses.</li>
+          <li>Created social media content and marketing visuals aligned with brand guidelines.</li>
+          <li>Worked with medical professionals on social content for clinics and healthcare services.</li>
+          <li>Delivered print materials — brochures, flyers, business cards.</li>
+        </ul>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">02</div>
+        <h3>Nine11 Media</h3>
+        <div class="meta mono"><span>Oct 2025 — Present</span><span>El Sheikh Zayed</span></div>
+        <ul>
+          <li>Social campaigns and marketing visuals across real estate, F&amp;B, education and manufacturing.</li>
+          <li>Advertising creatives for Al-Ashram Company to support brand awareness.</li>
+          <li>Promotional designs for El Banna Driving Academy and One Broker Real Estate.</li>
+          <li>Social visuals for Opal Café &amp; Restaurant plus brand identity work.</li>
+        </ul>
+      </div>
+      <div class="num-card reveal">
+        <div class="num">03</div>
+        <h3>Brandy Agency</h3>
+        <div class="meta mono"><span>Mar 2025 — Oct 2025</span><span>Fifth Settlement</span></div>
+        <ul>
+          <li>Designed marketing visuals and social creatives for Gulf digital campaigns.</li>
+          <li>Worked on branding and logo design projects for a range of clients.</li>
+          <li>Collaborated with the team to execute client briefs and maintain brand consistency.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <div class="eyebrow mono" style="justify-content:center;"><span class="rule"></span> Let's Create <span class="rule"></span></div>
+    <h3>Ready to build your brand?</h3>
+    <a href="mailto:amrehab9999@gmail.com" class="btn btn-primary">Start a Conversation</a>
+    <div class="contact-links">
+      <a href="https://wa.me/201156043389" target="_blank">WhatsApp</a>
+      <a href="https://www.linkedin.com/amrehab9999" target="_blank">LinkedIn</a>
+      <a href="https://www.behance.net/amrehab27" target="_blank">Behance</a>
+      <a href="mailto:amrehab9999@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap mono">
+  <span>© 2026 Amr Ehab Abdelbar — Graphic Designer</span>
+  <span>Al-Warraq, Giza, Egypt</span>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
